@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Word with Angie</title>
+<meta name="description" content="A new word of encouragement every day from Liv Free with Angie.">
+<meta property="og:title" content="Daily Word with Angie">
+<meta property="og:description" content="A new word of encouragement every day from Liv Free with Angie.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#09070D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm big sister — tender, direct, a word to carry today.
+   IDEA: a tear-off devotional card, one page per day.
+   PICTURE: the card itself — date, word, message, verse, signature.
+   COLOUR and TYPE: Liv Free brand kit — void black / cream, magenta accent, gold rule, plum support; Bebas Neue, DM Sans, Pinyon Script.
+   LAYOUT: one centred widget card; controls tucked beneath. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#F5EBE0,#09070D);
+ --card:light-dark(#fffaf4,#151019);
+ --ink:light-dark(#2a1622,#F5EBE0);
+ --soft:light-dark(#6B2D52,#cdb6c4);
+ --mag:#5B2A86;--acc:light-dark(#5B2A86,#B48ACF);--gold:#C8922A;--plum:#6B2D52;
+ --edge:light-dark(rgba(107,45,82,.18),rgba(200,146,42,.28))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;display:grid;place-items:center;padding:24px 16px;overflow-x:clip}
+.wrap{width:100%;max-width:440px}
+.card{position:relative;background:var(--card);border:1px solid var(--edge);border-radius:22px;overflow:hidden;box-shadow:0 24px 60px -28px rgba(107,45,82,.55)}
+.top{background:linear-gradient(135deg,var(--plum),#3a1430 70%);color:#F5EBE0;padding:22px 24px 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.day{font-family:"Bebas Neue",sans-serif;font-size:64px;line-height:.85;color:#fff}
+.mo{font-family:"Bebas Neue",sans-serif;font-size:22px;letter-spacing:.04em;line-height:1;color:var(--gold)}
+.dow{font-size:13px;opacity:.85}
+.brand{font-family:"Bebas Neue",sans-serif;font-size:22px;line-height:1;color:#F5EBE0;text-align:right}
+.perf{height:14px;background:radial-gradient(circle at 7px 0,var(--bg) 5px,transparent 5.5px) 0 0/14px 14px repeat-x;margin-top:-7px;position:relative}
+.body{padding:10px 26px 26px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--acc);margin-bottom:4px}
+h1{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(36px,9vw,46px);line-height:1.02;margin:0 0 12px;text-wrap:balance}
+.msg{margin:0 0 20px;font-size:17px}
+.verse{border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:0 0 18px}
+.verse p{margin:0;font-style:italic;color:var(--soft)}
+.verse cite{display:block;margin-top:6px;font-style:normal;font-weight:700;font-size:13px;color:var(--gold)}
+.sig{font-family:"Pinyon Script",cursive;font-size:30px;color:var(--acc);text-align:right;line-height:1}
+.ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+button{font:500 15px "DM Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--edge);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--mag);border-color:var(--mag);color:#fff}
+button.ic{width:44px;padding:0;font-size:20px}
+button[hidden]{display:none}
+.note{text-align:center;font-size:13px;color:var(--soft);margin:12px 0 0;min-height:1.6em}
+.flip{animation:flip .5s ease}
+@keyframes flip{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.flip{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <article class="card" aria-live="polite">
+  <header class="top">
+   <div><div class="mo" id="mo">December</div><div class="day" id="day">2</div><div class="dow" id="dow">Wednesday</div></div>
+   <div class="brand">Liv Free<br>with Angie</div>
+  </header>
+  <div class="perf" aria-hidden="true"></div>
+  <div class="body" id="body">
+   <span class="tag">Today's word</span>
+   <h1 id="ttl">Loading your word…</h1>
+   <p class="msg" id="msg"></p>
+   <blockquote class="verse"><p id="vt"></p><cite id="vr"></cite></blockquote>
+   <div class="sig">xo, Angie</div>
+  </div>
+ </article>
+ <div class="ctrl">
+  <button class="pri" id="copy">Copy to share</button>
+ </div>
+ <p class="note" id="note">A new word every morning. Come back tomorrow.</p>
+</div>
+<script>
+{
+const W=[
+["You Are Seen","Nothing about your life is hidden from Him, sis. Not the late nights, not the quiet prayers, not the plans you haven't told anyone yet. He already has a good ending in mind.","For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.","Jeremiah 29:11"],
+["Free Indeed","You don't have to carry what your mother carried, or her mother before her. Freedom isn't a feeling you wait for. It's a gift you get to walk in today.","If the Son therefore shall make you free, ye shall be free indeed.","John 8:36"],
+["Steady Ground","The storm can rage around you and still not move you. When He is in the middle of your life, you are rooted deeper than whatever is shaking.","God is in the midst of her; she shall not be moved: God shall help her, and that right early.","Psalm 46:5"],
+["Something New","Stop rehearsing the old story. God is already writing a new chapter, and you're going to want to be present for it.","Behold, I will do a new thing; now it shall spring forth; shall ye not know it?","Isaiah 43:19"],
+["Made on Purpose","You are not too much and you are not too little. You were designed with care, by Someone who doesn't make mistakes.","I will praise thee; for I am fearfully and wonderfully made: marvellous are thy works; and that my soul knoweth right well.","Psalm 139:14"],
+["Clothed in Strength","Get dressed in strength today. Not the kind that pretends nothing hurts, but the kind that laughs at tomorrow because she knows Who holds it.","Strength and honour are her clothing; and she shall rejoice in time to come.","Proverbs 31:25"],
+["Beauty for Ashes","What burned down in your life isn't the end of the story. He specializes in taking what's left and making something beautiful.","To give unto them beauty for ashes, the oil of joy for mourning, the garment of praise for the spirit of heaviness.","Isaiah 61:3"],
+["Close to the Broken","If your heart feels shattered today, hear me: He isn't far off. He leans in closest when you feel the most broken.","The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.","Psalm 34:18"],
+["New Every Morning","Yesterday doesn't get the final word. You woke up to fresh mercy this morning, so take it and start again.","They are new every morning: great is thy faithfulness.","Lamentations 3:23"],
+["Stand Fast","You fought hard to get free. Don't let an old pattern talk you back into the chains you already walked out of.","Stand fast therefore in the liberty wherewith Christ hath made us free, and be not entangled again with the yoke of bondage.","Galatians 5:1"],
+["Renewed Strength","Tired isn't the same as defeated. Rest, wait on Him, and watch your strength come back in ways you didn't expect.","But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary.","Isaiah 40:31"],
+["Joy Is Coming","Let yourself cry tonight if you need to. Tears are allowed. But don't unpack and live there, because morning is on its way.","Weeping may endure for a night, but joy cometh in the morning.","Psalm 30:5"],
+["Nothing Wasted","Even the chapters you wish you could rip out are being worked into something good. Nothing you've been through is wasted in His hands.","And we know that all things work together for good to them that love God, to them who are the called according to his purpose.","Romans 8:28"],
+["Still Under Construction","You're not behind. You're becoming. The God who started this work in you has every intention of finishing it.","Being confident of this very thing, that he which hath begun a good work in you will perform it until the day of Jesus Christ.","Philippians 1:6"],
+["Be Brave","Do the scary thing today. Make the call, set the boundary, say the hard truth in love. You are not walking into it alone.","Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.","Joshua 1:9"],
+["Let Him Lead","You don't have to have it all figured out before you take the next step. Trust Him with the map and just walk.","Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.","Proverbs 3:5–6"],
+["Put It Down","You were never meant to carry everyone's weight. Set some of it down today. Rest is not a reward; it's an invitation.","Come unto me, all ye that labour and are heavy laden, and I will give you rest.","Matthew 11:28"],
+["Not Fear","That anxious voice is not from Him. You were given power, love, and a sound mind, so use them today.","For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.","2 Timothy 1:7"],
+["He Heals","Healing isn't always fast, but it is real. He is tending to the wounds you thought nobody noticed.","He healeth the broken in heart, and bindeth up their wounds.","Psalm 147:3"],
+["Covered","Whatever was formed against you does not get to win. You are covered, protected, and kept.","No weapon that is formed against thee shall prosper.","Isaiah 54:17"],
+["His Workmanship","You are a masterpiece with an assignment. There's good work out there with your name already on it.","For we are his workmanship, created in Christ Jesus unto good works, which God hath before ordained that we should walk in them.","Ephesians 2:10"],
+["Restored","Your soul gets tired, and that's okay. He knows how to restore what's been running on empty.","He restoreth my soul: he leadeth me in the paths of righteousness for his name's sake.","Psalm 23:3"],
+["Lost Years Back","You might feel like you lost time to pain, to the wrong relationship, to old cycles. God is in the business of giving back what was stolen.","And I will restore to you the years that the locust hath eaten.","Joel 2:25"],
+["For Such a Time","You are not here by accident. Your voice, your story, and your healing were timed for right now.","And who knoweth whether thou art come to the kingdom for such a time as this?","Esther 4:14"],
+["Lovely to Him","Before you pick yourself apart in the mirror today, remember how He sees you: whole, lovely, and fully known.","Thou art all fair, my love; there is no spot in thee.","Song of Solomon 4:7"],
+["Hand It Over","That worry you keep picking back up? Give it to Him, and this time don't take it back. He actually cares.","Casting all your care upon him; for he careth for you.","1 Peter 5:7"],
+["Delight First","Chase Him first, and watch how your desires start lining up with what He already wants to give you.","Delight thyself also in the LORD; and he shall give thee the desires of thine heart.","Psalm 37:4"],
+["Called by Name","You are not a number or an afterthought. He knows your name, and He calls you His.","Fear not: for I have redeemed thee, I have called thee by thy name; thou art mine.","Isaiah 43:1"],
+["He Sings Over You","Imagine the God of the universe so delighted in you that He sings. That's not a fairy tale, sis. That's how He feels about you.","He will rejoice over thee with joy; he will rest in his love, he will joy over thee with singing.","Zephaniah 3:17"],
+["Faith Before Sight","You don't need to see the whole staircase to trust it's there. Faith is holding on before the evidence shows up.","Now faith is the substance of things hoped for, the evidence of things not seen.","Hebrews 11:1"],
+["Renew Your Mind","The thoughts you rehearse become the life you live. Trade one old lie for one of His truths today.","And be not conformed to this world: but be ye transformed by the renewing of your mind.","Romans 12:2"],
+["Look Up","When you can't see a way forward, look up. Your help isn't coming from the people who left; it's coming from the One who made it all.","My help cometh from the LORD, which made heaven and earth.","Psalm 121:2"],
+["Never Forsaken","People may walk away. He won't. You can build your life on a love that does not leave.","For the LORD thy God, he it is that doth go with thee; he will not fail thee, nor forsake thee.","Deuteronomy 31:6"],
+["Go in Peace","You reached for Him, and He noticed. Your faith matters. Walk into today whole and at peace.","Daughter, thy faith hath made thee whole; go in peace.","Mark 5:34"],
+["All Things New","The old you, the old shame, the old labels are gone. Walk like the new woman you already are.","Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new.","2 Corinthians 5:17"],
+["You Can","You are more capable than the fear says you are. Not because you're doing it alone, but because He's strengthening you.","I can do all things through Christ which strengtheneth me.","Philippians 4:13"]
+];
+const $=id=>document.getElementById(id);
+const startOfDay=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const today=startOfDay(new Date());
+const dayNum=d=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+// Angie's hand-picked words for specific dates ("YYYY-MM-DD": [title, message, verse, reference])
+const PIN={
+};
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const pick=d=>PIN[key(d)]||W[((dayNum(d)%W.length)+W.length)%W.length];
+function render(anim){
+ const d=new Date(today);
+ const [t,m,v,r]=pick(d);
+ $("mo").textContent=d.toLocaleDateString(undefined,{month:"long"});
+ $("day").textContent=d.getDate();
+ $("dow").textContent=d.toLocaleDateString(undefined,{weekday:"long"})+", "+d.getFullYear();
+ $("ttl").textContent=t;$("msg").textContent=m;$("vt").textContent=v;$("vr").textContent=r+" (KJV)";
+ $("note").textContent="A new word every morning. Come back tomorrow.";
+ if(anim){const b=$("body");b.classList.remove("flip");void b.offsetWidth;b.classList.add("flip")}
+}
+$("copy").onclick=async()=>{
+ const txt=`${$("ttl").textContent}\n\n${$("msg").textContent}\n\n"${$("vt").textContent}" (${$("vr").textContent})\n\nLiv Free with Angie | youtube.com/@therealangies`;
+ try{await navigator.clipboard.writeText(txt);$("note").textContent="Copied! Paste it into your post or story."}
+ catch(e){$("note").textContent="Couldn't copy here. Press and hold the text to copy it."}
+};
+render(false);
+// roll over at midnight if left open
+setInterval(()=>{const n=startOfDay(new Date());if(n.getTime()!==today.getTime()){today.setTime(n.getTime());render(true)}},60000);
+}
+</script>
+</body>
+</html>
