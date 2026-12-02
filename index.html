@@ -52,6 +52,10 @@ button.pri{background:var(--mag);border-color:var(--mag);color:#fff}
 button.ic{width:44px;padding:0;font-size:20px}
 button[hidden]{display:none}
 .note{text-align:center;font-size:13px;color:var(--soft);margin:12px 0 0;min-height:1.6em}
+.join{display:block;margin:18px auto 0;max-width:440px;text-align:center;text-decoration:none;background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:16px 18px}
+.join:hover,.join:focus-visible{border-color:var(--acc);outline:none}
+.jt{display:block;font-size:14px;color:var(--soft)}
+.jb{display:block;font-family:"Bebas Neue",sans-serif;font-size:26px;line-height:1.1;color:var(--acc);margin-top:2px}
 .flip{animation:flip .5s ease}
 @keyframes flip{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.flip{animation:none}}
@@ -74,9 +78,13 @@ button[hidden]{display:none}
   </div>
  </article>
  <div class="ctrl">
-  <button class="pri" id="copy">Copy to share</button>
+  <button class="pri" id="copy">Share today’s word</button>
  </div>
  <p class="note" id="note">A new word every morning. Come back tomorrow.</p>
+ <a class="join" href="https://beacons.ai/therealangies" target="_blank" rel="noopener">
+  <span class="jt">Want more encouragement?</span>
+  <span class="jb">Join the Liv Free family →</span>
+ </a>
 </div>
 <script>
 {
@@ -138,9 +146,14 @@ function render(anim){
  if(anim){const b=$("body");b.classList.remove("flip");void b.offsetWidth;b.classList.add("flip")}
 }
 $("copy").onclick=async()=>{
- const txt=`${$("ttl").textContent}\n\n${$("msg").textContent}\n\n"${$("vt").textContent}" (${$("vr").textContent})\n\nLiv Free with Angie | youtube.com/@therealangies`;
- try{await navigator.clipboard.writeText(txt);$("note").textContent="Copied! Paste it into your post or story."}
- catch(e){$("note").textContent="Couldn't copy here. Press and hold the text to copy it."}
+ const url=location.origin+location.pathname;
+ if(navigator.share){
+  try{await navigator.share({title:"Daily Word with Angie",url});return}
+  catch(e){if(e&&e.name==="AbortError")return}
+ }
+ try{await navigator.clipboard.writeText(url);$("note").textContent="Link copied! Paste it into your post or message.";return}catch(e){}
+ try{const t=document.createElement("textarea");t.value=url;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();t.setSelectionRange(0,url.length);const ok=document.execCommand("copy");t.remove();if(ok){$("note").textContent="Link copied! Paste it into your post or message.";return}}catch(e){}
+ $("note").textContent="Couldn't open sharing here. Copy this page's link from your browser instead.";
 };
 render(false);
 // roll over at midnight if left open
