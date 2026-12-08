@@ -88,7 +88,7 @@ button[hidden]{display:none}
 </div>
 <script>
 {
-const W=[
+let W=[
 ["You Are Seen","Nothing about your life is hidden from Him, sis. Not the late nights, not the quiet prayers, not the plans you haven't told anyone yet. He already has a good ending in mind.","For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.","Jeremiah 29:11"],
 ["Free Indeed","You don't have to carry what your mother carried, or her mother before her. Freedom isn't a feeling you wait for. It's a gift you get to walk in today.","If the Son therefore shall make you free, ye shall be free indeed.","John 8:36"],
 ["Steady Ground","The storm can rage around you and still not move you. When He is in the middle of your life, you are rooted deeper than whatever is shaking.","God is in the midst of her; she shall not be moved: God shall help her, and that right early.","Psalm 46:5"],
@@ -131,7 +131,8 @@ const startOfDay=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const today=startOfDay(new Date());
 const dayNum=d=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
 // Angie's hand-picked words for specific dates ("YYYY-MM-DD": [title, message, verse, reference])
-const PIN={
+let PIN={
+ "2026-12-08": ["Still On Assignment", "The assignment didn't come with easy. It came with purpose. When God calls you, He doesn't promise the road will be smooth. He promises it has meaning. The betrayal, the delay, the closed door, the thing nobody saw you cry about… none of it canceled the call. You're still here. Still standing. Still on assignment.", "For the gifts and calling of God are without repentance.", "Romans 11:29"],
 };
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const pick=d=>PIN[key(d)]||W[((dayNum(d)%W.length)+W.length)%W.length];
@@ -155,7 +156,7 @@ $("copy").onclick=async()=>{
  try{const t=document.createElement("textarea");t.value=url;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();t.setSelectionRange(0,url.length);const ok=document.execCommand("copy");t.remove();if(ok){$("note").textContent="Link copied! Paste it into your post or message.";return}}catch(e){}
  $("note").textContent="Couldn't open sharing here. Copy this page's link from your browser instead.";
 };
-render(false);
+fetch("words.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j&&Array.isArray(j.rotation)&&j.rotation.length){W=j.rotation;PIN=j.pins||{}}}).catch(()=>{}).finally(()=>render(false));
 // roll over at midnight if left open
 setInterval(()=>{const n=startOfDay(new Date());if(n.getTime()!==today.getTime()){today.setTime(n.getTime());render(true)}},60000);
 }
