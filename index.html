@@ -54,6 +54,8 @@ button[hidden]{display:none}
 .note{text-align:center;font-size:13px;color:var(--soft);margin:12px 0 0;min-height:1.6em}
 .join{display:block;margin:18px auto 0;max-width:440px;text-align:center;text-decoration:none;background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:16px 18px}
 .join:hover,.join:focus-visible{border-color:var(--acc);outline:none}
+.joined{margin:0 auto 14px;max-width:440px;text-align:center;background:var(--card);border:1px solid var(--gold);border-radius:18px;padding:14px 18px;font-size:15px}
+.joined b{display:block;font-family:"Bebas Neue",sans-serif;font-size:24px;font-weight:400;color:var(--acc);letter-spacing:.02em}
 .jt{display:block;font-size:14px;color:var(--soft)}
 .jb{display:block;font-family:"Bebas Neue",sans-serif;font-size:26px;line-height:1.1;color:var(--acc);margin-top:2px}
 .flip{animation:flip .5s ease}
@@ -63,6 +65,7 @@ button[hidden]{display:none}
 </head>
 <body>
 <div class="wrap">
+ <p class="joined" id="joined" role="status" hidden><b>Almost there!</b>Check your email and tap the confirm button so you don't miss a thing.</p>
  <article class="card" aria-live="polite">
   <header class="top">
    <div><div class="mo" id="mo">December</div><div class="day" id="day">2</div><div class="dow" id="dow">Wednesday</div></div>
@@ -81,7 +84,7 @@ button[hidden]{display:none}
   <button class="pri" id="copy">Share today’s word</button>
  </div>
  <p class="note" id="note">A new word every morning. Come back tomorrow.</p>
- <a class="join" href="https://beacons.ai/therealangies" target="_blank" rel="noopener">
+ <a class="join" href="https://preview.mailerlite.io/forms/2306872/206305392167224887/share" target="_blank" rel="noopener">
   <span class="jt">Want more encouragement?</span>
   <span class="jb">Join the Liv Free family →</span>
  </a>
@@ -156,6 +159,7 @@ $("copy").onclick=async()=>{
  try{const t=document.createElement("textarea");t.value=url;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();t.setSelectionRange(0,url.length);const ok=document.execCommand("copy");t.remove();if(ok){$("note").textContent="Link copied! Paste it into your post or message.";return}}catch(e){}
  $("note").textContent="Couldn't open sharing here. Copy this page's link from your browser instead.";
 };
+if(new URLSearchParams(location.search).has("joined"))$("joined").hidden=false;
 fetch("words.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j&&Array.isArray(j.rotation)&&j.rotation.length){W=j.rotation;PIN=j.pins||{}}}).catch(()=>{}).finally(()=>render(false));
 // roll over at midnight if left open
 setInterval(()=>{const n=startOfDay(new Date());if(n.getTime()!==today.getTime()){today.setTime(n.getTime());render(true)}},60000);
